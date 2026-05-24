@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beyond The Court Basketball Training</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Montserrat', sans-serif;
+      background:#f79352;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.8);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    .logo{
+      font-family:'Anton', sans-serif;
+      font-size:2rem;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ffb37a;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:140px 8% 80px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .background-shape{
+      position:absolute;
+      border-radius:50%;
+      opacity:0.25;
+      z-index:0;
+    }
+
+    .shape1{
+      width:500px;
+      height:500px;
+      background:#d94f04;
+      top:-150px;
+      left:-100px;
+    }
+
+    .shape2{
+      width:700px;
+      height:700px;
+      border:40px solid black;
+      right:-250px;
+      top:-100px;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:700px;
+    }
+
+    .tag{
+      background:black;
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:50px;
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .hero h1{
+      font-family:'Anton', sans-serif;
+      font-size:6rem;
+      line-height:0.95;
+      margin-bottom:20px;
+      text-transform:uppercase;
+    }
+
+    .hero h2{
+      font-size:2rem;
+      margin-bottom:30px;
+      font-weight:700;
+    }
+
+    .hero p{
+      font-size:1.15rem;
+      line-height:1.8;
+      margin-bottom:40px;
+      max-width:650px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 28px;
+      border:none;
+      border-radius:50px;
+      font-weight:700;
+      text-decoration:none;
+      transition:.3s;
+    }
+
+    .btn-primary{
+      background:black;
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:white;
+      color:black;
+    }
+
+    .btn-secondary{
+      background:white;
+      color:black;
+    }
+
+    .btn-secondary:hover{
+      background:black;
+      color:white;
+    }
+
+    /* ABOUT */
+
+    section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      font-family:'Anton', sans-serif;
+      font-size:4rem;
+      margin-bottom:30px;
+      text-transform:uppercase;
+      color:black;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .card{
+      background:rgba(0,0,0,0.82);
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card h3{
+      font-size:1.8rem;
+      margin-bottom:20px;
+    }
+
+    .card p{
+      line-height:1.8;
+    }
+
+    /* PROGRAMS */
+
+    .programs{
+      background:black;
+    }
+
+    .program-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+
+    .program-box{
+      background:#1c1c1c;
+      padding:35px;
+      border-radius:25px;
+      transition:.3s;
+      border:2px solid transparent;
+    }
+
+    .program-box:hover{
+      transform:translateY(-10px);
+      border-color:#f79352;
+    }
+
+    .program-box h3{
+      margin-bottom:15px;
+      font-size:1.5rem;
+      color:#f79352;
+    }
+
+    .program-box p{
+      line-height:1.7;
+      color:#ddd;
+    }
+
+    /* CONTACT */
+
+    .contact-wrapper{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .contact-box{
+      background:black;
+      padding:40px;
+      border-radius:25px;
+    }
+
+    .contact-box h3{
+      margin-bottom:20px;
+      font-size:2rem;
+    }
+
+    .contact-item{
+      margin-bottom:18px;
+      font-size:1.1rem;
+      line-height:1.7;
+    }
+
+    footer{
+      background:black;
+      text-align:center;
+      padding:30px;
+      font-size:.95rem;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:4rem;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .section-title{
+        font-size:3rem;
+      }
+    }
+
+    @media(max-width:600px){
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .hero h2{
+        font-size:1.5rem;
+      }
+
+      .hero p{
+        font-size:1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="logo">BEYOND THE COURT</div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="background-shape shape1"></div>
+    <div class="background-shape shape2"></div>
+
+    <div class="hero-content">
+
+      <div class="tag">
+        OPEN TO ALL SKILL LEVELS • GRADES 1-5
+      </div>
+
+      <h1>Beyond The Court</h1>
+
+      <h2>Youth Basketball Training</h2>
+
+      <p>
+        Our mission is to develop stronger basketball players while building
+        confident, respectful leaders by teaching essential social and life
+        skills through the game.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary">Join Training</a>
+        <a href="#about" class="btn btn-secondary">Learn More</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about-grid">
+
+      <div class="card">
+        <h3>Who We Are</h3>
+
+        <p>
+          Beyond The Court is a youth basketball training program focused on
+          helping young athletes improve both on and off the court. We train
+          players of all skill levels while emphasizing confidence, discipline,
+          teamwork, leadership, and respect.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Our Mission</h3>
+
+        <p>
+          We believe basketball is more than just a sport. Through high-energy
+          training sessions and positive mentorship, we aim to teach life skills
+          that help athletes succeed in school, sports, and everyday life.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROGRAMS -->
+
+  <section class="programs" id="programs">
+
+    <h2 class="section-title" style="color:white;">Training Programs</h2>
+
+    <div class="program-grid">
+
+      <div class="program-box">
+        <h3>Skill Development</h3>
+        <p>
+          Ball handling, shooting, defense, footwork, and game IQ drills
+          designed to help players improve quickly.
+        </p>
+      </div>
+
+      <div class="program-box">
+        <h3>Confidence Building</h3>
+        <p>
+          We encourage athletes to push themselves, communicate, and become
+          confident leaders both on and off the court.
+        </p>
+      </div>
+
+      <div class="program-box">
+        <h3>Teamwork & Leadership</h3>
+        <p>
+          Players learn respect, accountability, and how to work together in a
+          positive environment.
+        </p>
+      </div>
+
+      <div class="program-box">
+        <h3>Open To All Levels</h3>
+        <p>
+          Whether your child is new to basketball or already experienced, our
+          program is designed to help every athlete grow.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-wrapper">
+
+      <div class="contact-box">
+
+        <h3>Get In Touch</h3>
+
+        <div class="contact-item">
+          <strong>Instagram:</strong><br>
+          @BeyondTheCourt
+        </div>
+
+        <div class="contact-item">
+          <strong>Phone Numbers:</strong><br>
+          (408)-921-5570<br>
+          (619)-743-2337
+        </div>
+
+        <div class="contact-item">
+          <strong>Email:</strong><br>
+          beyondthecourt@gmail.com
+        </div>
+
+        <div class="contact-item">
+          <strong>Run By:</strong><br>
+          Grant Baranov & Marquez Beans
+        </div>
+
+      </div>
+
+      <div class="contact-box">
+
+        <h3>Why Choose Us?</h3>
+
+        <p style="line-height:1.9;">
+          ✔ Positive Environment<br><br>
+          ✔ High-Energy Training Sessions<br><br>
+          ✔ Focus On Basketball + Life Skills<br><br>
+          ✔ Designed For Youth Athletes<br><br>
+          ✔ Open To Grades 1-5<br><br>
+          ✔ All Skill Levels Welcome
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Beyond The Court Basketball Training • All Rights Reserved
+  </footer>
+
+</body>
+</html>
